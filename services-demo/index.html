@@ -161,6 +161,55 @@ body{background:#fbfcfe;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;
 @media(max-width:1080px){.services-home .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.services-home .card{min-height:415px}}
 @media(max-width:700px){.wrap,.section .wrap{width:calc(100% - 32px)}.services-home{padding:34px 0 48px}.services-home h2{font-size:34px;letter-spacing:-1.25px}.services-home .grid{grid-template-columns:1fr;margin-top:26px;gap:17px}.services-home .card{min-height:0}.card-art{height:123px}.card-body{padding:22px}.section-counter{display:none}.bottom-message{flex-wrap:wrap;text-align:center;line-height:1.7}.category-intro{align-items:flex-start}.category-main .servicegrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.services-home .card,.services-home .card .ic{transition:none!important}}
+
+/* New 2×2 executive service-directory concept, no prior card visuals */
+body{background:#0c1730;color:#172449}
+.services-home{background:#0d1732;min-height:100vh;position:relative;padding:65px 0 84px;isolation:isolate}
+.services-home:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 95% 0%,#24365b 0%,transparent 49%),radial-gradient(ellipse at 0% 100%,#16264d 0%,transparent 44%);opacity:.8;z-index:-1}
+.services-home:after{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff12 .8px,transparent .8px);background-size:22px 22px;mask-image:linear-gradient(to bottom,#000a,transparent 70%);pointer-events:none;z-index:-1}
+.services-home .wrap{width:min(1200px,calc(100% - 64px))}
+.services-header{text-align:center;margin:0 auto 40px;max-width:740px}
+.services-mark{display:inline-flex;align-items:center;gap:10px;color:#a2c5ee;letter-spacing:3px;font-size:11px;font-weight:800}
+.services-mark span{display:block;width:24px;height:2px;background:#e75865}
+.services-home h2{font-weight:800;letter-spacing:-2px;font-size:clamp(38px,4.7vw,57px);line-height:1.12;margin:14px 0 14px;color:#fff}
+.services-home h2 em{font-style:normal;color:#9ebdf5}
+.services-home .desc{margin:auto;max-width:600px;line-height:1.8;font-size:14px;color:#b2bdd4}
+.services-home .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:0}
+.services-home .card{--accent:#365bc1;--soft:#edf2ff;--inktile:#263a89;position:relative;display:flex;flex-direction:column;background:#fff!important;border:1px solid #ffffff25!important;border-radius:20px;padding:27px 30px 0!important;min-height:290px;overflow:hidden;box-shadow:0 22px 46px #00000018;transition:transform .25s,box-shadow .25s,border-color .25s}
+.services-home .card::before{content:"";display:block;position:absolute;inset:auto -50px -120px auto;width:255px;height:255px;border-radius:50%;background:var(--soft);opacity:.65;z-index:0}
+.services-home .card::after{content:"";position:absolute;left:0;top:0;width:5px;height:100%;background:var(--accent);display:block}
+.services-home .card:nth-child(1){--accent:#385bbd;--soft:#eaf0ff;--inktile:#263d99}
+.services-home .card:nth-child(2){--accent:#c84a65;--soft:#fff0f3;--inktile:#9d3651}
+.services-home .card:nth-child(3){--accent:#148c8d;--soft:#e8faf7;--inktile:#096f76}
+.services-home .card:nth-child(4){--accent:#6151b8;--soft:#f2efff;--inktile:#5442a2}
+.services-home .card:hover{transform:translateY(-7px);box-shadow:0 30px 50px #00000030}
+.tile-top,.tile-content,.tile-bottom{position:relative;z-index:1}
+.tile-top{display:flex;align-items:center;justify-content:space-between}
+.tile-number{font-weight:900;font-size:12px;letter-spacing:1px;color:#8792a9}
+.tile-number span{font-weight:500;color:#bcc3d1}
+.tile-arrow{display:grid;place-items:center;border:1px solid #e9edf4;border-radius:50%;width:34px;height:34px;font-size:19px;color:#7a86a0;transition:background .25s,color .25s}
+.services-home .card:hover .tile-arrow{background:var(--accent);color:#fff}
+.tile-content{display:flex;align-items:center;gap:24px;padding:25px 0 27px}
+.services-home .card .ic{background:var(--soft)!important;color:var(--accent)!important;border:1px solid color-mix(in srgb,var(--accent),#fff 80%);border-radius:19px;width:91px;height:91px;margin:0;flex:none;display:grid;place-items:center;box-shadow:none;transform:none}
+.services-home .card .ic svg{width:47px;height:47px;stroke-width:1.65}
+.tile-eyebrow{color:var(--accent);font-size:10px;letter-spacing:1.4px;font-weight:900}
+.services-home .card h3{color:#172448;font-size:25px;letter-spacing:-.8px;line-height:1.25;margin:10px 0 10px}
+.services-home .card p{color:#78839a;font-size:13px;line-height:1.75;margin:0;max-width:340px}
+.tile-bottom{border-top:1px solid #e9edf4;min-height:54px;display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.tile-link{color:var(--inktile);font-size:13px;font-weight:850}
+.tile-link span{margin-left:7px;font-size:19px;vertical-align:-1px;transition:margin .22s}
+.services-home .card:hover .tile-link span{margin-left:14px}
+.tile-decoration{height:8px;width:8px;background:var(--accent);border-radius:50%;opacity:.6}
+.category-main,.detail-main{background:linear-gradient(135deg,#f8faff,#f3f6fc 70%,#fff);min-height:100vh}
+.category-main .service{background:#fff;border:1px solid #e4e9f3;border-radius:17px;box-shadow:0 8px 24px #2334510a}
+.category-main .service:before{height:3px}
+.category-main .service:after{display:none}
+.category-main .service:hover{box-shadow:0 20px 40px #1c2e5515}
+.category-intro h1{font-weight:800}
+.detail-main .detail-content{box-shadow:0 10px 30px #22334d0b}
+@media(max-width:850px){.services-home .grid{grid-template-columns:1fr}.services-home .wrap{width:calc(100% - 38px)}}
+@media(max-width:600px){.services-home{padding:44px 0 60px}.services-header{margin-bottom:27px}.services-home h2{font-size:37px;letter-spacing:-1.5px}.services-home .grid{gap:15px}.services-home .card{min-height:0;padding:20px 22px 0!important}.tile-content{gap:17px;padding:23px 0}.services-home .card .ic{width:67px;height:67px;border-radius:16px}.services-home .card .ic svg{width:35px;height:35px}.services-home .card h3{font-size:19px}.services-home .card p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.services-home .card,.tile-link span,.tile-arrow{transition:none!important}}
 </style></head><body><main id="app"></main><script>
 const data=[{slug:"investor-business-setup",title:"Investor & Business Setup",icon:"▣",short:"Investor licensing, company formation and business registration guidance.",phone:"966573030940",items:["MISA Investor License Consultancy","Company Formation & Registration","Mother Company Consultancy","Commercial Registration (CR) Assistance","Baladiya License Assistance","Business License Renewal","Qiwa, Muqeem & Mudad Assistance","Business Bank Account Assistance","Accounting, Audit & Tax Support"]},{slug:"tourist-visit-visa",title:"Tourist & Visit Visa",icon:"▤",short:"Tourist, international visit visa and travel documentation guidance.",phone:"966572020028",items:["Tourist & Visit Visa Consultancy","e-Visa & Sticker Visa Assistance","Schengen / Europe Visa Guidance","USA, UK & Canada Visa Guidance","GCC Countries Visit Visa","Family Visit Visa Assistance","Travel Documentation Support"]},{slug:"air-ticketing-travel",title:"Air Ticketing & Travel",icon:"✈",short:"International flight booking assistance and customized travel planning.",phone:"966572020315",items:["International Air Ticket Booking","One-Way & Return Flight Tickets","Flight Reservation Assistance","Tour & Holiday Packages","Group Travel Assistance","Travel Planning & Itinerary Support"]},{slug:"digital-business-solutions",title:"Digital & Business Solutions",icon:"⌘",short:"Website development, software, branding and digital marketing.",phone:null,items:["Professional Website Development","E-commerce Website Development","CRM & Business Management Software","Invoice & Accounting Software","Full Business Branding","Digital Marketing Services","Social Media Management","Facebook, Instagram & Google Ads Management","Google Business Profile Setup","AI Automation & Custom Software Solutions"]}];
 const slug=s=>s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -170,8 +219,8 @@ const app=document.getElementById("app");
 function svgIcon(paths){return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+paths+'</svg>'}
 function categoryIcon(g){const icons={"investor-business-setup":"<rect x=\"6\" y=\"3\" width=\"12\" height=\"18\" rx=\"1.5\"/><path d=\"M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M11 21v-4h2v4M3 21h18\"/>","tourist-visit-visa":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><circle cx=\"12\" cy=\"11\" r=\"3\"/><path d=\"M9 11h6m-3-3c1.5 2 1.5 4 0 6m-6 3h12\"/>","air-ticketing-travel":"<path d=\"M21 3 3 10l7 3 3 8 8-18Z\"/><path d=\"m10 13 11-10\"/>","digital-business-solutions":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8m-4-4v4M7 10h3l2-3 2 6 2-3h1\"/>"};return svgIcon(icons[g.slug]||icons["digital-business-solutions"])}
 function serviceIcon(title){const t=title.toLowerCase();return svgIcon(t.includes("flight")||t.includes("air ticket")||t.includes("travel")||t.includes("tour")?'<path d="M21 3 3 10l7 3 3 8 8-18Z"/><path d="m10 13 11-10"/>':t.includes("website")||t.includes("digital")||t.includes("software")||t.includes("crm")||t.includes("marketing")?'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 10h3l2-3 2 6 2-3h1"/>':t.includes("visa")||t.includes("passport")||t.includes("document")?'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="11" r="3"/><path d="M9 17h6"/>':'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6m-6 4h6m-6 4h6M3 21h18"/>')}
-function card(g){const n=data.indexOf(g)+1;const features=g.items.slice(0,3).map(item=>'<li>'+html(item)+'</li>').join('');return '<a class="card" href="#/services/'+g.slug+'"><div class="card-art"><span class="card-index">0'+n+' / 04</span><span class="art-ring"></span><div class="ic">'+categoryIcon(g)+'</div><span class="art-spark"></span></div><div class="card-body"><div class="card-label">'+g.items.length+' SPECIALIZED SERVICES</div><h3>'+html(g.title)+'</h3><p>'+html(g.short)+'</p><ul class="card-features">'+features+'</ul><div class="more">Explore Services <span aria-hidden="true">↗</span></div></div></a>'}
-function home(){document.title="Our Services | KH DREAM";app.innerHTML='<section class="section services-home" id="services"><div class="wrap"><div class="section-top"><div><span class="section-kicker"><span class="kicker-line"></span> OUR EXPERTISE</span><h2>Services designed <em>around you.</em></h2><p class="desc">Professional guidance and tailored solutions. Choose a category to explore every service and connect directly with our team.</p></div><div class="section-counter"><b>04</b><span>CORE SERVICE<br>CATEGORIES</span></div></div><div class="grid">'+data.map(card).join("")+'</div><div class="bottom-message"><span class="bottom-dot"></span> Need help finding the right service? <a href="https://www.khdreamservices.com/" target="_blank" rel="noopener">Contact our team <span aria-hidden="true">↗</span></a></div></div></section>'}
+function card(g){let n=data.indexOf(g)+1;return '<a class="card" href="#/services/'+g.slug+'"><div class="tile-top"><span class="tile-number">0'+n+' <span>/ 04</span></span><span class="tile-arrow" aria-hidden="true">↗</span></div><div class="tile-content"><div class="ic">'+categoryIcon(g)+'</div><div class="tile-copy"><span class="tile-eyebrow">'+g.items.length+' SERVICES AVAILABLE</span><h3>'+html(g.title)+'</h3><p>'+html(g.short)+'</p></div></div><div class="tile-bottom"><span class="tile-link">Explore Services <span aria-hidden="true">→</span></span><span class="tile-decoration"></span></div></a>'}
+function home(){document.title="Our Services | KH DREAM";app.innerHTML='<section class="section services-home" id="services"><div class="wrap"><div class="services-header"><div class="services-mark"><span></span> OUR SERVICES</div><h2>How can we <em>help you?</em></h2><p class="desc">Find the right service, explore the details, and connect with our consultants—all in one place.</p></div><div class="grid">'+data.map(card).join("")+'</div></div></section>'}
 function category(g){
  document.title=g.title+" | KH DREAM";
  const number=String(g.items.length).padStart(2,"0");

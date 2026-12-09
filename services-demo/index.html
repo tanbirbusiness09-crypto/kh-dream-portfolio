@@ -210,6 +210,80 @@ body{background:#0c1730;color:#172449}
 @media(max-width:850px){.services-home .grid{grid-template-columns:1fr}.services-home .wrap{width:calc(100% - 38px)}}
 @media(max-width:600px){.services-home{padding:44px 0 60px}.services-header{margin-bottom:27px}.services-home h2{font-size:37px;letter-spacing:-1.5px}.services-home .grid{gap:15px}.services-home .card{min-height:0;padding:20px 22px 0!important}.tile-content{gap:17px;padding:23px 0}.services-home .card .ic{width:67px;height:67px;border-radius:16px}.services-home .card .ic svg{width:35px;height:35px}.services-home .card h3{font-size:19px}.services-home .card p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.services-home .card,.tile-link span,.tile-arrow{transition:none!important}}
+
+/* Reference-inspired premium four-card KH DREAM navy/red UI; final override */
+:root{--brand-navy:#282D78;--brand-red:#EC1F27}
+html{background:#fff}
+body{background:#fff!important;color:#23284a!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+.reference-section{background:#fff;min-height:100vh;padding:35px 26px 45px}
+.reference-shell{max-width:1510px;margin:0 auto;border:1px solid #e1e4f0;border-radius:35px;padding:56px 48px 48px;background:linear-gradient(135deg,#fff 0%,#f9faff 62%,#fff 100%);box-shadow:0 17px 50px #232a5b0a;position:relative;overflow:hidden}
+.reference-shell:before{content:"";position:absolute;right:-130px;top:-190px;width:670px;height:350px;border:1px solid #e5e9fb;border-radius:50%;transform:rotate(-16deg);pointer-events:none}
+.reference-shell:after{content:"";position:absolute;right:-100px;top:-180px;width:570px;height:310px;border:1px solid #f4b2ba80;border-radius:50%;transform:rotate(-16deg);pointer-events:none}
+.reference-head{position:relative;z-index:1;max-width:790px;margin-bottom:34px}
+.reference-head .section-kicker{display:flex;gap:11px;align-items:center;color:#252c72;font-size:13px;font-weight:850;letter-spacing:1.2px}
+.reference-head .section-kicker:before{content:"";width:5px;height:24px;background:var(--brand-red);border-radius:5px}
+.reference-head h1{font-size:clamp(38px,4vw,56px);letter-spacing:-1.8px;line-height:1.09;color:var(--brand-navy);font-weight:850;margin:15px 0 14px}
+.reference-head h1 span{color:var(--brand-red)}
+.reference-head p{font-size:15px;line-height:1.7;color:#596075;margin:0}
+.reference-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.reference-grid .reference-card{position:relative;display:flex;flex-direction:column;min-height:438px;padding:31px 27px 30px!important;border:1px solid #dde1ef!important;border-radius:24px;background:#fff!important;box-shadow:0 8px 11px #1c245714,0 17px 24px #1c24570b!important;overflow:hidden;transition:transform .24s,box-shadow .24s,border-color .24s}
+.reference-grid .reference-card:before,.reference-grid .reference-card:after{display:none!important}
+.reference-grid .reference-card:hover{transform:translateY(-6px);border-color:#bfc8e4!important;box-shadow:0 18px 34px #252c6b2b!important}
+.reference-grid .ref-icon{width:72px;height:72px;border-radius:18px;background:linear-gradient(145deg,#fff,#e8ebfa);color:var(--brand-navy);box-shadow:0 6px 14px #252c7240;border:1px solid #e9edf8;display:grid;place-items:center;margin-bottom:27px;flex:none;position:relative;z-index:2}
+.reference-grid .ref-icon svg{height:42px;width:42px;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.reference-grid .ref-meta{font-size:10px;letter-spacing:1.4px;font-weight:850;color:#747ca4}
+.reference-grid .ref-copy{position:relative;z-index:2}
+.reference-grid .ref-copy h3{font-weight:820;font-size:clamp(18px,1.7vw,23px);line-height:1.24;letter-spacing:-.6px;color:#222d6b;margin:10px 0 17px;min-height:57px}
+.reference-grid .red-rule{height:4px;width:54px;border-radius:8px;background:var(--brand-red);display:block;margin-bottom:21px}
+.reference-grid .ref-copy p{color:#53596d;font-size:13px;line-height:1.78;margin:0}
+.reference-grid .ref-foot{margin-top:auto;position:relative;z-index:2;padding-top:27px}
+.reference-grid .ref-button{display:inline-flex;align-items:center;gap:12px;border:1px solid #c3cbe6;background:#fff;border-radius:26px;color:var(--brand-navy);font-size:12.6px;font-weight:850;padding:10px 16px;white-space:nowrap;transition:background .22s,color .22s}
+.reference-grid .ref-button span{font-size:18px;line-height:1}
+.reference-grid .reference-card:hover .ref-button{background:#eef0fc}
+.reference-grid .motif{position:absolute;pointer-events:none;z-index:0}
+.reference-grid .motif-top{width:210px;height:210px;right:-90px;top:-100px;border:1px solid #c8d0f077;border-radius:50%}
+.reference-grid .motif-top:after{content:"";position:absolute;inset:20px;border:1px solid #c8d0f077;border-radius:50%}
+.reference-grid .motif-bottom{width:210px;height:90px;right:-20px;bottom:-40px;background:#e8ecfb96;border-radius:60% 50% 0 0;transform:rotate(-20deg)}
+.reference-grid .reference-card:nth-child(3) .motif-top{border-style:dotted}
+.reference-grid .reference-card:nth-child(4) .motif-top{border-style:dashed}
+.reference-grid .reference-card.featured{background:linear-gradient(150deg,#31377f,#1a205e 72%)!important;border:1px solid #474b97!important;box-shadow:0 17px 30px #252b7150!important}
+.reference-grid .reference-card.featured:hover{box-shadow:0 25px 42px #252b716b!important}
+.reference-grid .reference-card.featured .ref-icon{background:linear-gradient(145deg,#ff3e48,#d91323);color:white;border-color:#f34c55;box-shadow:0 8px 18px #ad07185b}
+.reference-grid .reference-card.featured .ref-meta{color:#d7d9f0}
+.reference-grid .reference-card.featured .ref-copy h3{color:white}
+.reference-grid .reference-card.featured .ref-copy p{color:#f0f1ff}
+.reference-grid .reference-card.featured .ref-button{background:var(--brand-red);border-color:var(--brand-red);color:white}
+.reference-grid .reference-card.featured:hover .ref-button{background:#d7151f}
+.reference-grid .reference-card.featured .motif-top{border-color:#ffffff38}
+.reference-grid .reference-card.featured .motif-bottom{background:linear-gradient(135deg,#ff2333,#ce101e);height:100px;width:290px;right:-37px;bottom:-67px}
+.reference-grid .reference-card.featured .motif-bottom:after{content:"";position:absolute;top:-18px;left:-40px;width:330px;height:100px;border-radius:50%;border-top:1px solid #ff9ca4}
+.category-main,.detail-main{--cat:var(--brand-navy)!important;--cat2:#5157a5!important;--catbg:#f1f3fc!important;--catshade:#dee3f5!important;background:#fff!important;padding:32px 0 70px!important;min-height:100vh}
+.category-main .wrap,.detail-main .wrap{max-width:1240px;width:calc(100% - 52px)}
+.category-intro{background:#f9faff;border:1px solid #e5e8f1;border-radius:21px;padding:25px 27px!important;margin:0 0 26px!important}
+.category-symbol{background:linear-gradient(145deg,#30367c,#1c2363)!important;box-shadow:none!important;border-radius:17px}
+.category-intro h1{color:var(--brand-navy)!important}
+.category-main .servicegrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:19px;margin-top:0!important}
+.category-main .service{border-radius:18px!important;background:#fff!important;box-shadow:0 7px 20px #222b6d10!important;border:1px solid #e0e4f0!important;min-height:232px}
+.category-main .service:before{background:var(--brand-red)!important;height:3px!important}
+.category-main .service:after{display:none!important}
+.category-main .service:hover{border-color:#aab3d7!important;box-shadow:0 15px 27px #222b6d20!important}
+.category-main .service .ic{background:#eef0fb!important;color:var(--brand-navy)!important;border-radius:14px;box-shadow:none!important}
+.category-main .service strong{color:var(--brand-navy)!important}
+.category-main .service-cta{color:var(--brand-navy)!important}
+.category-main .service-cta span{background:#eef0fa!important}
+.category-main .category-bottom{background:#282d78!important;border-radius:16px}
+.category-main .category-contact{color:#282d78!important}
+.detail-heading{background:#f8f9ff!important;border:1px solid #e4e7f1!important;box-shadow:none!important}
+.detail-icon{background:var(--brand-navy)!important}
+.detail-main .detail-top-cta{background:var(--brand-red)!important}
+.detail-main .side{background:linear-gradient(145deg,#30367f,#20265e)!important}
+.detail-main .side .btn{color:var(--brand-navy)!important}
+.detail-main .detail-content{background:#fff;border-radius:20px!important;box-shadow:0 8px 27px #242d6d0d!important}
+.detail-main .block-label,.detail-main .eyebrow{color:var(--brand-red)}
+.detail-main .side .eyebrow{color:white}
+@media(max-width:1100px){.reference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reference-grid .reference-card{min-height:400px}}
+@media(max-width:700px){.reference-section{padding:12px}.reference-shell{padding:28px 18px;border-radius:24px}.reference-head h1{font-size:39px}.reference-head p{font-size:13px}.reference-grid{grid-template-columns:1fr;gap:16px}.reference-grid .reference-card{min-height:350px;padding:25px 23px!important}.reference-grid .ref-copy h3{min-height:0;font-size:22px}.reference-head{margin-bottom:27px}.category-main .wrap,.detail-main .wrap{width:calc(100% - 30px)}.category-main .servicegrid{grid-template-columns:1fr}.category-intro{padding:20px!important}}
+@media(prefers-reduced-motion:reduce){.reference-grid .reference-card,.reference-grid .ref-button{transition:none!important}}
 </style></head><body><main id="app"></main><script>
 const data=[{slug:"investor-business-setup",title:"Investor & Business Setup",icon:"▣",short:"Investor licensing, company formation and business registration guidance.",phone:"966573030940",items:["MISA Investor License Consultancy","Company Formation & Registration","Mother Company Consultancy","Commercial Registration (CR) Assistance","Baladiya License Assistance","Business License Renewal","Qiwa, Muqeem & Mudad Assistance","Business Bank Account Assistance","Accounting, Audit & Tax Support"]},{slug:"tourist-visit-visa",title:"Tourist & Visit Visa",icon:"▤",short:"Tourist, international visit visa and travel documentation guidance.",phone:"966572020028",items:["Tourist & Visit Visa Consultancy","e-Visa & Sticker Visa Assistance","Schengen / Europe Visa Guidance","USA, UK & Canada Visa Guidance","GCC Countries Visit Visa","Family Visit Visa Assistance","Travel Documentation Support"]},{slug:"air-ticketing-travel",title:"Air Ticketing & Travel",icon:"✈",short:"International flight booking assistance and customized travel planning.",phone:"966572020315",items:["International Air Ticket Booking","One-Way & Return Flight Tickets","Flight Reservation Assistance","Tour & Holiday Packages","Group Travel Assistance","Travel Planning & Itinerary Support"]},{slug:"digital-business-solutions",title:"Digital & Business Solutions",icon:"⌘",short:"Website development, software, branding and digital marketing.",phone:null,items:["Professional Website Development","E-commerce Website Development","CRM & Business Management Software","Invoice & Accounting Software","Full Business Branding","Digital Marketing Services","Social Media Management","Facebook, Instagram & Google Ads Management","Google Business Profile Setup","AI Automation & Custom Software Solutions"]}];
 const slug=s=>s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -219,8 +293,8 @@ const app=document.getElementById("app");
 function svgIcon(paths){return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+paths+'</svg>'}
 function categoryIcon(g){const icons={"investor-business-setup":"<rect x=\"6\" y=\"3\" width=\"12\" height=\"18\" rx=\"1.5\"/><path d=\"M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M11 21v-4h2v4M3 21h18\"/>","tourist-visit-visa":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><circle cx=\"12\" cy=\"11\" r=\"3\"/><path d=\"M9 11h6m-3-3c1.5 2 1.5 4 0 6m-6 3h12\"/>","air-ticketing-travel":"<path d=\"M21 3 3 10l7 3 3 8 8-18Z\"/><path d=\"m10 13 11-10\"/>","digital-business-solutions":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8m-4-4v4M7 10h3l2-3 2 6 2-3h1\"/>"};return svgIcon(icons[g.slug]||icons["digital-business-solutions"])}
 function serviceIcon(title){const t=title.toLowerCase();return svgIcon(t.includes("flight")||t.includes("air ticket")||t.includes("travel")||t.includes("tour")?'<path d="M21 3 3 10l7 3 3 8 8-18Z"/><path d="m10 13 11-10"/>':t.includes("website")||t.includes("digital")||t.includes("software")||t.includes("crm")||t.includes("marketing")?'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 10h3l2-3 2 6 2-3h1"/>':t.includes("visa")||t.includes("passport")||t.includes("document")?'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="11" r="3"/><path d="M9 17h6"/>':'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 7h6m-6 4h6m-6 4h6M3 21h18"/>')}
-function card(g){let n=data.indexOf(g)+1;return '<a class="card" href="#/services/'+g.slug+'"><div class="tile-top"><span class="tile-number">0'+n+' <span>/ 04</span></span><span class="tile-arrow" aria-hidden="true">↗</span></div><div class="tile-content"><div class="ic">'+categoryIcon(g)+'</div><div class="tile-copy"><span class="tile-eyebrow">'+g.items.length+' SERVICES AVAILABLE</span><h3>'+html(g.title)+'</h3><p>'+html(g.short)+'</p></div></div><div class="tile-bottom"><span class="tile-link">Explore Services <span aria-hidden="true">→</span></span><span class="tile-decoration"></span></div></a>'}
-function home(){document.title="Our Services | KH DREAM";app.innerHTML='<section class="section services-home" id="services"><div class="wrap"><div class="services-header"><div class="services-mark"><span></span> OUR SERVICES</div><h2>How can we <em>help you?</em></h2><p class="desc">Find the right service, explore the details, and connect with our consultants—all in one place.</p></div><div class="grid">'+data.map(card).join("")+'</div></div></section>'}
+function card(g){const i=data.indexOf(g);return '<a class="card reference-card '+(i===1?'featured':'')+'" href="#/services/'+g.slug+'"><span class="motif motif-top" aria-hidden="true"></span><div class="ref-icon">'+categoryIcon(g)+'</div><div class="ref-copy"><span class="ref-meta">0'+(i+1)+' / '+g.items.length+' SERVICES</span><h3>'+html(g.title)+'</h3><span class="red-rule"></span><p>'+html(g.short)+'</p></div><div class="ref-foot"><span class="ref-button">Explore Services <span aria-hidden="true">→</span></span></div><span class="motif motif-bottom" aria-hidden="true"></span></a>'}
+function home(){document.title="Our Services | KH DREAM";app.innerHTML='<section class="reference-section"><div class="reference-shell"><div class="reference-head"><div class="section-kicker">WHAT WE OFFER</div><h1>Our <span>Services</span></h1><p>Professional solutions for business owners, travelers and growing companies — discover the right support from KH DREAM SERVICES LTD.</p></div><div class="reference-grid">'+data.map(card).join("")+'</div></div></section>'}
 function category(g){
  document.title=g.title+" | KH DREAM";
  const number=String(g.items.length).padStart(2,"0");

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1400" width="1120" height="1400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34363a"/><stop offset=".55" stop-color="#1b1c1f"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".36" r=".5"><stop offset="0" stop-color="#ff5500" stop-opacity=".42"/><stop offset="1" stop-color="#ff5500" stop-opacity="0"/></radialGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4558"/><stop offset=".5" stop-color="#252e3e"/><stop offset="1" stop-color="#151b26"/></linearGradient>
+    <linearGradient id="lapel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#475369"/><stop offset="1" stop-color="#222b3a"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9a27c"/><stop offset=".6" stop-color="#c98f69"/><stop offset="1" stop-color="#a87150"/></linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d5d9df"/></linearGradient>
+    <linearGradient id="tie" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6a1f"/><stop offset="1" stop-color="#c94300"/></linearGradient>
+  </defs>
+  <rect width="1120" height="1400" fill="url(#bg)"/>
+  <g stroke="#fff" stroke-opacity=".05" stroke-width="3"><path d="M160 0v1400M400 0v1400M720 0v1400M960 0v1400M0 300h1120M0 820h1120"/></g>
+  <rect width="1120" height="1400" fill="url(#glow)"/>
+  <!-- body -->
+  <path d="M90 1400C96 1150 130 1010 250 940C340 890 430 872 470 830H650C690 872 780 890 870 940C990 1010 1024 1150 1030 1400Z" fill="url(#suit)"/>
+  <path d="M250 1400C256 1300 250 1210 232 1130M870 1400C864 1300 870 1210 888 1130" fill="none" stroke="#0d121b" stroke-width="6" stroke-opacity=".7"/>
+  <!-- shirt and tie -->
+  <path d="M452 846L560 930L668 846L640 1120L566 1330L480 1120Z" fill="url(#shirt)"/>
+  <path d="M526 932H594L582 990H538Z" fill="#d94a00"/>
+  <path d="M538 990H582L612 1210L564 1300L514 1210Z" fill="url(#tie)"/>
+  <!-- neck -->
+  <path d="M470 690H650V838C640 890 600 920 560 932C520 920 480 890 470 838Z" fill="#b57d59"/>
+  <path d="M470 740C510 806 610 806 650 740V800C610 850 510 850 470 800Z" fill="#8d5c3e" opacity=".55"/>
+  <!-- collar -->
+  <path d="M466 812L560 934L494 990L432 856Z" fill="#fff"/><path d="M654 812L560 934L626 990L688 856Z" fill="#e6e9ee"/>
+  <!-- lapels -->
+  <path d="M432 852L340 910L372 1080L330 1112L562 1400L566 1330L480 1130Z" fill="url(#lapel)"/>
+  <path d="M688 852L780 910L748 1080L790 1112L562 1400L566 1330L640 1130Z" fill="#2c3648"/>
+  <path d="M790 1150L888 1132L892 1150L794 1168Z" fill="#f4f4f2"/>
+  <!-- head -->
+  <ellipse cx="394" cy="540" rx="26" ry="50" fill="#bd835e"/><ellipse cx="726" cy="540" rx="26" ry="50" fill="#9c6747"/>
+  <path d="M400 440C400 310 470 262 560 262C650 262 720 310 720 440V560C720 690 640 770 560 770C480 770 400 690 400 560Z" fill="url(#skin)"/>
+  <!-- beard -->
+  <path d="M400 540C414 600 430 630 474 634C510 620 534 612 560 612C586 612 610 620 646 634C690 630 706 600 720 540V580C720 706 640 786 560 786C480 786 400 706 400 580Z" fill="#231b17"/>
+  <path d="M506 664C540 684 580 684 614 664C596 700 524 700 506 664Z" fill="#b8745a"/>
+  <!-- hair -->
+  <path d="M392 500C372 330 440 222 566 222C690 222 752 320 728 500C716 450 706 410 680 380C610 396 500 390 446 366C416 400 404 450 392 500Z" fill="#1d1714"/>
+  <!-- features -->
+  <path d="M444 478Q480 456 520 476M600 476Q640 456 676 478" fill="none" stroke="#1d1714" stroke-width="13" stroke-linecap="round"/>
+  <ellipse cx="484" cy="520" rx="13" ry="12" fill="#1a1412"/><ellipse cx="636" cy="520" rx="13" ry="12" fill="#1a1412"/>
+  <path d="M562 520L548 588Q562 600 580 588" fill="none" stroke="#95613f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

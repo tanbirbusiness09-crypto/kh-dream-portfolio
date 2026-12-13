@@ -376,8 +376,7 @@ footer .foot a{display:flex;align-items:center;min-height:44px}
 .process-steps li{padding-right:28px}
 .process-steps h3{font-size:clamp(44px,4.4vw,62px);line-height:.95;margin:0 0 10px}
 .process-steps p{margin:0;font-size:18px;line-height:1.45;color:var(--mute);max-width:24ch}
-.process-line.live .p-line{transition:stroke-dashoffset .3s ease-out}
-.process-line.live .p-part{opacity:0;transition:opacity .5s}
+.process-line.live .p-part{opacity:0;transition:opacity 1s ease}
 .process-line.live .p-part.in{opacity:1}
 @media(max-width:740px){
 .process h2{font-size:min(13.2vw,84px);margin-bottom:14px}
@@ -464,21 +463,37 @@ line.style.strokeDasharray=total+' '+total;
 svg.classList.add('live');
 return{svg,line,total,parts,wide,pts,from:wide?near(0,440):0,to:wide?near(1450,196):total,best:-1};
 };
-const ready=new Map();
-let queued=false;
+const ready=new Map(),TANGLE=3200,REST=5600;
+let queued=false,moving=0,last=0;
+// The line travels at its own calm pace; scrolling only decides how far it may go.
+const paint=s=>{
+s.line.style.strokeDashoffset=s.total-s.now;
+s.parts.forEach(([e,l])=>e.classList.toggle('in',s.now>=l-2));
+};
+const step=t=>{
+const dt=Math.min(50,t-last);
+last=t;moving=0;
+ready.forEach(s=>{
+const left=s.best-s.now;
+if(left<=0)return;
+s.now=left<.5?s.best:s.now+Math.min(dt*(s.now<s.turn?(s.turn-s.from)/TANGLE:(s.to-s.turn)/REST),left*(1-Math.exp(-dt/300)));
+paint(s);
+if(s.now<s.best)moving=1;
+});
+if(moving)requestAnimationFrame(step);
+};
 const draw=()=>{
 queued=false;
 document.querySelectorAll('.process-line').forEach(svg=>{
 const r=svg.getBoundingClientRect();
 if(!r.height)return;
-if(!ready.has(svg))ready.set(svg,prepare(svg));
+if(!ready.has(svg)){const n=prepare(svg);n.now=n.from;n.turn=Math.min(...n.parts.map(q=>q[1]));ready.set(svg,n);paint(n)}
 const s=ready.get(svg),p=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(innerHeight*.08+r.height)));
 let at=p===1?s.total:s.from+(s.to-s.from)*p;
 if(!s.wide){const tip=innerHeight*.78-r.top;at=0;if(tip>=r.height*.94)at=s.total;else for(const q of s.pts){if(q[2]>tip)break;at=q[0]}}
 if(at<=s.best)return;
 s.best=at;
-s.line.style.strokeDashoffset=s.total-at;
-s.parts.forEach(([e,l])=>e.classList.toggle('in',at>=l-2));
+if(!moving){moving=1;last=performance.now();requestAnimationFrame(step)}
 });
 };
 const ask=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};

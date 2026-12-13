@@ -15,6 +15,14 @@
     {
       "source": "/saudi-business-guide-bangla/",
       "destination": "/saudi-business-guide-bangla.html"
+    },
+    {
+      "source": "/bn",
+      "destination": "/bn.html"
+    },
+    {
+      "source": "/bn/",
+      "destination": "/bn.html"
     }
   ]
 }

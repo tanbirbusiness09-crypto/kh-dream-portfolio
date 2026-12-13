@@ -376,7 +376,7 @@ footer .foot a{display:flex;align-items:center;min-height:44px}
 .process-steps li{padding-right:28px}
 .process-steps h3{font-size:clamp(44px,4.4vw,62px);line-height:.95;margin:0 0 10px}
 .process-steps p{margin:0;font-size:18px;line-height:1.45;color:var(--mute);max-width:24ch}
-.process-line.live .p-part{opacity:0;transition:opacity 1s ease}
+.process-line.live .p-part{opacity:0;transition:opacity .7s ease}
 .process-line.live .p-part.in{opacity:1}
 @media(max-width:740px){
 .process h2{font-size:min(13.2vw,84px);margin-bottom:14px}
@@ -463,7 +463,7 @@ line.style.strokeDasharray=total+' '+total;
 svg.classList.add('live');
 return{svg,line,total,parts,wide,pts,from:wide?near(0,440):0,to:wide?near(1450,196):total,best:-1};
 };
-const ready=new Map(),TANGLE=3200,REST=5600;
+const ready=new Map(),TANGLE=1900,REST=3200;
 let queued=false,moving=0,last=0;
 // The line travels at its own calm pace; scrolling only decides how far it may go.
 const paint=s=>{

@@ -1,4 +1,6 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.khratul\.com$ [NC]
+  RewriteRule ^(.*)$ https://khratul.com/$1 [R=301,L]
   RewriteRule ^booking/?$ /index.html [L,NC]
 </IfModule>

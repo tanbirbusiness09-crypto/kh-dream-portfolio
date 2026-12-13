@@ -3,4 +3,5 @@
   RewriteCond %{HTTP_HOST} ^www\.khratul\.com$ [NC]
   RewriteRule ^(.*)$ https://khratul.com/$1 [R=301,L]
   RewriteRule ^booking/?$ /index.html [L,NC]
+  RewriteRule ^saudi-business-guide-bangla/?$ /saudi-business-guide-bangla.html [L,NC]
 </IfModule>

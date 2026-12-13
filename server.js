@@ -23,6 +23,7 @@ http.createServer((req, res) => {
     res.writeHead(403); res.end('Forbidden'); return;
   }
   let file = full;
+  if(!path.extname(file) && fs.existsSync(file+'.html')) file = file+'.html';
   try { if(fs.statSync(file).isDirectory()) file = path.join(file, 'index.html'); }
   catch { res.writeHead(404); res.end('Not Found'); return; }
   const stream = fs.createReadStream(file);

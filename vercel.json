@@ -7,6 +7,14 @@
     {
       "source": "/booking/",
       "destination": "/index.html"
+    },
+    {
+      "source": "/saudi-business-guide-bangla",
+      "destination": "/saudi-business-guide-bangla.html"
+    },
+    {
+      "source": "/saudi-business-guide-bangla/",
+      "destination": "/saudi-business-guide-bangla.html"
     }
   ]
 }

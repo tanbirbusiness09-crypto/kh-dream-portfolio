@@ -4,5 +4,6 @@
   RewriteRule ^(.*)$ https://khratul.com/$1 [R=301,L]
   RewriteRule ^booking/?$ /index.html [L,NC]
   RewriteRule ^bn/?$ /bn.html [L,NC]
+  RewriteRule ^blog/([a-z0-9-]+)/?$ /blog/$1.html [L]
   RewriteRule ^saudi-business-guide-bangla/?$ /saudi-business-guide-bangla.html [L,NC]
 </IfModule>

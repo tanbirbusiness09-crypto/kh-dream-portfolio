@@ -51,7 +51,7 @@ const enText = [
 const toEnglish = html => {
   for (const [from, to] of enText) html = html.split(from).join(to);
   return html.replace(/(YouTube|Facebook|Instagram|LinkedIn|WhatsApp)-এ KH Dream/g, 'KH Dream on $1').replace(/WhatsApp-এ /g, 'WhatsApp ')
-    .split('href="/bn#').join('href="/#').split('href="/bn"').join('href="/"').split('href="/blog"').join('href="/blog/english"');
+    .split('href="/bn#').join('href="/#').split('href="/bn"').join('href="/"').split('href="/blog"').join('href="/blog/english"').replace(/href="(\/services\/[a-z-]+)-bn"/g, 'href="$1"');
 };
 const home = { bn: read('bn.html'), en: read('index.html') };
 const news = lang => home[lang].match(/<section class="news"[\s\S]*?<\/section>/)[0];
@@ -112,7 +112,30 @@ for (const [lang, u] of Object.entries(ui)) {
       + (rest.length ? cards(u.more, rest) : '')
   }));
 }
-let map = read('sitemap.xml').replace(/\s*<url><loc>https:\/\/khratul\.com\/blog[^<]*<\/loc>[\s\S]*?<\/url>/g, '');
-const add = [{ url: '/blog', date: lists.bn[0].date }, { url: '/blog/english', date: lists.en[0].date }, ...posts].map(p => '  <url><loc>https://khratul.com' + p.url + '</loc><lastmod>' + p.date + '</lastmod></url>\n').join('');
+const svc = require('./pages-text.js');
+const svcOut = path.join(root, 'services');
+fs.rmSync(svcOut, { recursive: true, force: true });
+fs.mkdirSync(svcOut);
+const company = {"@type":"ProfessionalService","@id":"https://khratul.com/#company","name":"KH Dream Services Ltd.","url":"https://www.khdreamservices.com/","image":"https://khratul.com/images/share-card.jpg","telephone":"+966573030940","founder":{"@id":"https://khratul.com/#person"},"areaServed":[{"@type":"City","name":"Riyadh"},{"@type":"City","name":"Jeddah"},{"@type":"Country","name":"Saudi Arabia"}],"knowsLanguage":["en","bn"],"sameAs":["https://www.youtube.com/@khdreamservices","https://www.facebook.com/khdreamservices","https://www.instagram.com/khdreambusiness","https://www.linkedin.com/company/khdream"]};
+const svcCss = '<style>.faq{margin-top:clamp(48px,6vw,70px)}.faq h2{margin-top:0}.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;padding:10px 0;font-weight:650;line-height:1.45;cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--blue);font-size:28px;line-height:1;flex:none}.faq details[open] summary::after{content:"–"}.faq details p{color:var(--mute)}.svc-nav{display:flex;flex-wrap:wrap;gap:10px}.svc-nav a{display:flex;align-items:center;min-height:48px;padding:8px 18px;background:var(--card);border:1px solid var(--line);line-height:1.35;transition:border-color .2s,color .2s}.svc-nav a:hover{border-color:var(--blue);color:var(--blue)}</style>';
+const svcUrl = (p, lang) => '/services/' + p.slug + (lang === 'bn' ? '-bn' : '');
+for (const p of svc.pages) for (const lang of ['en', 'bn']) {
+  const d = p[lang], u = ui[lang], url = svcUrl(p, lang), abs = 'https://khratul.com' + url;
+  const ld = { '@context': 'https://schema.org', '@graph': [company, person,
+    { '@type': 'Service', '@id': abs + '#service', name: d.h1, description: d.description, url: abs, inLanguage: lang, provider: { '@id': company['@id'] }, areaServed: company.areaServed },
+    { '@type': 'FAQPage', '@id': abs + '#faq', inLanguage: lang, mainEntity: d.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Kawser Hamid', item: 'https://khratul.com' + u.home }, { '@type': 'ListItem', position: 2, name: d.nav, item: abs }] }] };
+  fs.writeFileSync(path.join(svcOut, p.slug + (lang === 'bn' ? '-bn' : '') + '.html'), page({
+    url, lang, other: svcUrl(p, lang === 'bn' ? 'en' : 'bn'), title: d.title, description: d.description, type: 'website', image: '/images/' + p.image + '.webp', ld,
+    body: svcCss + '<div class="post-head"><a class="back" href="' + u.home + '">' + (lang === 'en' ? '← Home' : '← হোম') + '</a><h1>' + esc(d.h1) + '</h1></div>'
+      + '<div class="cover"><span class="shot"><img src="/images/' + p.image + '.webp" alt="' + esc(d.h1) + '" fetchpriority="high"></span></div>'
+      + '<div class="single"><article lang="' + lang + '">' + markdown(d.body)
+      + '<section class="faq"><h2>' + (lang === 'en' ? 'Common questions' : 'সাধারণ প্রশ্ন') + '</h2>' + d.faq.map(([q, a]) => '<details><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>').join('') + '</section>'
+      + '<div class="ask"><h2>' + u.ask + '</h2><p>' + u.askText + '</p><a class="btn" href="' + u.contact + '">' + u.book + '</a></div></article></div>'
+      + '<section class="wrap more"><h2>' + (lang === 'en' ? 'Our services' : 'আমাদের সেবা') + '</h2><nav class="svc-nav">' + svc.pages.filter(x => x !== p).map(x => '<a href="' + svcUrl(x, lang) + '">' + esc(x[lang].nav) + '</a>').join('') + '</nav></section>'
+  }));
+}
+let map = read('sitemap.xml').replace(/\s*<url><loc>https:\/\/khratul\.com\/services[^<]*<\/loc>[\s\S]*?<\/url>/g, '').replace(/\s*<url><loc>https:\/\/khratul\.com\/blog[^<]*<\/loc>[\s\S]*?<\/url>/g, '');
+const add = [...svc.pages.flatMap(p => ['en', 'bn'].map(l => ({ url: svcUrl(p, l), date: svc.date }))), { url: '/blog', date: lists.bn[0].date }, { url: '/blog/english', date: lists.en[0].date }, ...posts].map(p => '  <url><loc>https://khratul.com' + p.url + '</loc><lastmod>' + p.date + '</lastmod></url>\n').join('');
 fs.writeFileSync(path.join(root, 'sitemap.xml'), map.replace('</urlset>', add + '</urlset>'));
 console.log('blog built: ' + posts.length + ' post(s) + the guide in the list');

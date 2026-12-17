@@ -84,7 +84,7 @@ const body = page.slice(bodyAt).split(/(<(?:script|style)\b[\s\S]*?<\/(?:script|
 page = page.slice(0, bodyAt) + body;
 once('<!--lang-->', '<a class="lang" href="/" hreflang="en" lang="en" aria-label="View this page in English"><span>EN</span><span class="on" lang="bn">বাংলা</span></a>');
 page = page.replace(/(src|srcset)="images\//g, '$1="/images/')
-  .replace(/href="\/blog\/english"/g, 'href="/blog"').replace(/href="(\/blog\/[a-z0-9-]+)-en"/g, 'href="$1"');
+  .replace(/href="(\/services\/[a-z-]+)"/g, 'href="$1-bn"').replace(/href="\/blog\/english"/g, 'href="/blog"').replace(/href="(\/blog\/[a-z0-9-]+)-en"/g, 'href="$1"');
 
 if (missing.size) {
   console.error('No Bangla in tools/bn-text.js for:\n' + [...missing].map(x => '  ' + JSON.stringify(x)).join('\n'));

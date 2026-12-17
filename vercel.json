@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/services/:slug([a-z0-9-]+)", "destination": "/services/:slug.html" },
     { "source": "/blog", "destination": "/blog/index.html" },
     { "source": "/blog/:slug([a-z0-9-]+)", "destination": "/blog/:slug.html" },
     {

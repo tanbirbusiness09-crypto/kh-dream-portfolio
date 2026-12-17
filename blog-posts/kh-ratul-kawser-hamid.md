@@ -3,6 +3,7 @@ title: KH Ratul কে? কাউসার হামিদ ও KH Dream Services
 description: KH Ratul বা কাউসার হামিদ সৌদি আরবে বিজনেস কনসালট্যান্ট এবং KH Dream Services Ltd.-এর প্রতিষ্ঠাতা ও সিইও। তাঁর কাজ, সেবা আর যোগাযোগের উপায়।
 date: 2026-12-16
 lang: bn
+image: /images/keynote-event.webp
 ---
 আমি কাউসার হামিদ, অনেকে আমাকে **KH Ratul** নামে চেনেন। আমি সৌদি আরবে বিজনেস কনসালট্যান্ট এবং **KH Dream Services Ltd.**-এর প্রতিষ্ঠাতা ও সিইও।
 

@@ -8,6 +8,7 @@
        description: One or two sentences for Google and the blog list
        date: 2026-12-16
        lang: bn
+       image: /images/leadership-meeting.webp
        ---
 
 3. Write the post below that. `## ` is a heading, `### ` a smaller heading, `- ` a list item, `**bold**`, `[text](https://link)`, `![description](/images/photo.webp)`.

@@ -11,6 +11,8 @@ exports.text = {
   "Work with me": "কাজ শুরু করুন",
   "Book a consultation": "পরামর্শ বুক করুন",
   "Blog": "ব্লগ",
+  "How much does it cost to open a company in Saudi Arabia?": "সৌদি আরবে কোম্পানি খুলতে কত টাকা লাগে?",
+  "Bangladeshi business consultant in Saudi Arabia: how to choose": "সৌদি আরবে বাংলাদেশি বিজনেস কনসালট্যান্ট: কীভাবে বাছবেন",
   "How we can help you": "আমরা যেভাবে সাহায্য করতে পারি",
   "Read about each service, in detail.": "প্রতিটা সেবা নিয়ে বিস্তারিত পড়ুন।",
   "Business consultant in Saudi Arabia": "সৌদি আরবে বিজনেস কনসালট্যান্ট",

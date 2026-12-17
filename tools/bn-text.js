@@ -11,6 +11,8 @@ exports.text = {
   "Work with me": "কাজ শুরু করুন",
   "Book a consultation": "পরামর্শ বুক করুন",
   "Blog": "ব্লগ",
+  "Which business is profitable in Saudi Arabia?": "সৌদিতে কোন ব্যবসা লাভজনক?",
+  "Can expats do business in Saudi Arabia?": "প্রবাসীরা কি সৌদিতে ব্যবসা করতে পারেন?",
   "How much does it cost to open a company in Saudi Arabia?": "সৌদি আরবে কোম্পানি খুলতে কত টাকা লাগে?",
   "Bangladeshi business consultant in Saudi Arabia: how to choose": "সৌদি আরবে বাংলাদেশি বিজনেস কনসালট্যান্ট: কীভাবে বাছবেন",
   "How we can help you": "আমরা যেভাবে সাহায্য করতে পারি",
